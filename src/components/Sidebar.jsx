@@ -15,47 +15,49 @@ const navigationItems = [
   {
     label: "Dashboard",
     icon: FaHome,
-    target: "dashboard",
+    sectionId: "dashboard",
   },
   {
     label: "Analytics",
     icon: FaChartLine,
-    target: "analytics",
+    sectionId: "analytics",
   },
   {
     label: "Projects",
     icon: FaProjectDiagram,
-    target: "projects",
+    sectionId: "projects",
   },
   {
     label: "Team",
     icon: FaUsers,
-    target: "team",
+    sectionId: "team",
   },
   {
     label: "Tasks",
     icon: FaTasks,
-    target: "tasks",
+    sectionId: "tasks",
   },
   {
     label: "Messages",
     icon: FaComments,
-    target: "messages",
+    sectionId: "messages",
   },
   {
     label: "Settings",
     icon: FaCog,
-    target: "settings",
+    sectionId: "settings",
   },
 ];
 
-function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
+function Sidebar({  isSidebarOpen,
+  setIsSidebarOpen,
+  onLogout, }) {
   const [activeMenu, setActiveMenu] = useState("Dashboard");
 
   const handleNavigation = (item) => {
     setActiveMenu(item.label);
 
-    const section = document.getElementById(item.target);
+    const section = document.getElementById(item.sectionId);
 
     if (section) {
       section.scrollIntoView({
@@ -150,9 +152,10 @@ function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
 
         <div className="shrink-0 border-t border-slate-100 p-3">
           <button
-            type="button"
-            className="group flex w-full min-w-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-500 transition-all duration-200 hover:bg-rose-50 hover:text-rose-600"
-          >
+  type="button"
+  onClick={onLogout}
+  className="group flex w-full min-w-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-500 transition-all duration-200 hover:bg-rose-50 hover:text-rose-600"
+>
             <FaSignOutAlt className="shrink-0 text-base text-slate-400 transition-colors group-hover:text-rose-500" />
 
             <span className="truncate">Logout</span>

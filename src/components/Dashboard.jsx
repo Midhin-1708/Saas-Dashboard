@@ -10,6 +10,8 @@ import Analytics from "./Analytics";
 import RecentProjects from "./RecentProjects";
 import RecentActivities from "./RecentActivities";
 import TeamMembers from "./TeamMembers";
+import Messages from "./Messages";
+import Settings from "./Settings";
 
 const summaryCards = [
   {
@@ -44,32 +46,37 @@ const summaryCards = [
 
 function Dashboard() {
   return (
-    <section
-      id="dashboard"
-      className="w-full min-w-0 space-y-6 lg:space-y-8"
-    >
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          Dashboard
-        </h2>
+    <section className="min-w-0 space-y-8">
+      <section id="dashboard" className="scroll-mt-24">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              Dashboard
+            </h2>
 
-        <p className="mt-1 max-w-2xl text-sm font-medium leading-6 text-slate-500">
-          Welcome back! Here's what's happening with your business today.
-        </p>
-      </div>
+            <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold text-blue-600 ring-1 ring-blue-100">
+              Overview
+            </span>
+          </div>
 
-      <div className="grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
-        {summaryCards.map((card) => (
-          <SummaryCard
-            key={card.title}
-            title={card.title}
-            value={card.value}
-            percentage={card.percentage}
-            isIncrease={card.isIncrease}
-            icon={card.icon}
-          />
-        ))}
-      </div>
+          <p className="mt-1 max-w-2xl text-sm font-medium leading-6 text-slate-500">
+            Welcome back! Here's what's happening with your business today.
+          </p>
+        </div>
+
+        <div className="mt-6 grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
+          {summaryCards.map((card) => (
+            <SummaryCard
+              key={card.title}
+              title={card.title}
+              value={card.value}
+              percentage={card.percentage}
+              isIncrease={card.isIncrease}
+              icon={card.icon}
+            />
+          ))}
+        </div>
+      </section>
 
       <section id="analytics" className="scroll-mt-24 min-w-0">
         <Analytics />
@@ -87,31 +94,13 @@ function Dashboard() {
         <TeamMembers />
       </section>
 
-      {/* <section
-        id="messages"
-        className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-      >
-        <h2 className="text-lg font-bold text-slate-900">
-          Messages
-        </h2>
-
-        <p className="mt-1 text-sm text-slate-500">
-          Your messages section can be added here.
-        </p>
+      <section id="messages" className="scroll-mt-24 min-w-0">
+        <Messages />
       </section>
 
-      <section
-        id="settings"
-        className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-      >
-        <h2 className="text-lg font-bold text-slate-900">
-          Settings
-        </h2>
-
-        <p className="mt-1 text-sm text-slate-500">
-          Your dashboard settings can be added here.
-        </p>
-      </section> */}
+      <section id="settings" className="scroll-mt-24 min-w-0">
+        <Settings />
+      </section>
     </section>
   );
 }
